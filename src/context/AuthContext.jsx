@@ -3,20 +3,11 @@ import { createContext, useState } from "react";
 export const AuthContext = createContext(null);
 
 const AuthContextProvider = (props) => {
-  const [user, setUser] = useState(null);
-
-  const login = () => {
-    setUser({ name: "Kunal", email: "kunal@email.com" });
-  };
-
-  const logout = () => {
-    setUser(null);
-  };
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   const value = {
-    user,
-    login,
-    logout,
+    isAuthenticated,
+    setIsAuthenticated,
   };
 
   return (

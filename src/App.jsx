@@ -77,7 +77,17 @@ import { Route, Routes } from "react-router-dom";
 // import RouteProfileSecurity from "./Pages/RouteProfileSecurity";
 // import ExplorerProducts from "./Pages/ExplorerProducts";
 // import ExplorerProductsDetails from "./Pages/ExplorerProductsDetails";
-import ProductsQuery from "./Pages/ProductsQuery";
+// import ProductsQuery from "./Pages/ProductsQuery";
+import RoutesProtectedNavbar from "./components/RoutesProtectedNavbar";
+import RoutesProtectedHome from "./Pages/RoutesProtectedHome";
+import RoutesProtectedProducts from "./Pages/RoutesProtectedProducts";
+import RoutesProtectedLogin from "./Pages/RoutesProtectedLogin";
+import ProtectedRoute from "./components/ProtectedRoute";
+import RoutesProtectedDashboard from "./Pages/RoutesProtectedDashboard";
+import RoutesProtectedProfile from "./Pages/RoutesProtectedProfile";
+import RoutesProtectedSettings from "./Pages/RoutesProtectedSettings";
+import { AuthContext } from "./context/AuthContext";
+import { useContext } from "react";
 
 function App() {
   // const [cart, setCart] = useState([]);
@@ -89,6 +99,8 @@ function App() {
   //     setCart([...cart, productId]);
   //   }
   // };
+
+  const { isAuthenticated } = useContext(AuthContext);
 
   return (
     <>
@@ -183,8 +195,21 @@ function App() {
           <Route path="/products/:id" element={<ExplorerProductsDetails />} />
         </Routes> */}
 
-        <Routes>
+        {/* <Routes>
           <Route path="/products" element={<ProductsQuery />} />
+        </Routes> */}
+
+        <RoutesProtectedNavbar />
+        <Routes>
+          <Route path="/" element={<RoutesProtectedHome />} />
+          <Route path="/products" element={<RoutesProtectedProducts />} />
+          <Route path="/login" element={<RoutesProtectedLogin />} />
+
+          <Route element={<ProtectedRoute isAuthenticated={isAuthenticated} />}>
+            <Route path="/dashboard" element={<RoutesProtectedDashboard />} />
+            <Route path="/profile" element={<RoutesProtectedProfile />} />
+            <Route path="/settings" element={<RoutesProtectedSettings />} />
+          </Route>
         </Routes>
       </div>
     </>
