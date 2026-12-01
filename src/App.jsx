@@ -86,8 +86,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import RoutesProtectedDashboard from "./Pages/RoutesProtectedDashboard";
 import RoutesProtectedProfile from "./Pages/RoutesProtectedProfile";
 import RoutesProtectedSettings from "./Pages/RoutesProtectedSettings";
-import { AuthContext } from "./context/AuthContext";
-import { useContext } from "react";
+import RouterNotFound from "./components/RouterNotFound";
 
 function App() {
   // const [cart, setCart] = useState([]);
@@ -99,8 +98,6 @@ function App() {
   //     setCart([...cart, productId]);
   //   }
   // };
-
-  const { isAuthenticated } = useContext(AuthContext);
 
   return (
     <>
@@ -205,11 +202,12 @@ function App() {
           <Route path="/products" element={<RoutesProtectedProducts />} />
           <Route path="/login" element={<RoutesProtectedLogin />} />
 
-          <Route element={<ProtectedRoute isAuthenticated={isAuthenticated} />}>
+          <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<RoutesProtectedDashboard />} />
             <Route path="/profile" element={<RoutesProtectedProfile />} />
             <Route path="/settings" element={<RoutesProtectedSettings />} />
           </Route>
+          <Route path="*" element={<RouterNotFound />} />
         </Routes>
       </div>
     </>
