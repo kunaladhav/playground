@@ -78,19 +78,19 @@ import { Route, Routes } from "react-router-dom";
 // import ExplorerProducts from "./Pages/ExplorerProducts";
 // import ExplorerProductsDetails from "./Pages/ExplorerProductsDetails";
 // import ProductsQuery from "./Pages/ProductsQuery";
-// import RoutesProtectedNavbar from "./components/RoutesProtectedNavbar";
-// import RoutesProtectedHome from "./Pages/RoutesProtectedHome";
-// import RoutesProtectedProducts from "./Pages/RoutesProtectedProducts";
-// import RoutesProtectedLogin from "./Pages/RoutesProtectedLogin";
-// import ProtectedRoute from "./components/ProtectedRoute";
-// import RoutesProtectedDashboard from "./Pages/RoutesProtectedDashboard";
-// import RoutesProtectedProfile from "./Pages/RoutesProtectedProfile";
-// import RoutesProtectedSettings from "./Pages/RoutesProtectedSettings";
-// import RouterNotFound from "./components/RouterNotFound";
-import NavbarLoginNavigate from "./components/NavbarLoginNavigate";
-import HomeLoginNavigate from "./Pages/HomeLoginNavigate";
-import DashboardLoginNavigate from "./Pages/DashboardLoginNavigate";
-import LoginNavigate from "./Pages/LoginNavigate";
+import RoutesProtectedNavbar from "./components/RoutesProtectedNavbar";
+import RoutesProtectedHome from "./Pages/RoutesProtectedHome";
+import RoutesProtectedProducts from "./Pages/RoutesProtectedProducts";
+import RoutesProtectedLogin from "./Pages/RoutesProtectedLogin";
+import ProtectedRoute from "./components/ProtectedRoute";
+import RoutesProtectedDashboard from "./Pages/RoutesProtectedDashboard";
+import RoutesProtectedProfile from "./Pages/RoutesProtectedProfile";
+import RoutesProtectedSettings from "./Pages/RoutesProtectedSettings";
+import RouterNotFound from "./components/RouterNotFound";
+// import NavbarLoginNavigate from "./components/NavbarLoginNavigate";
+// import HomeLoginNavigate from "./Pages/HomeLoginNavigate";
+// import DashboardLoginNavigate from "./Pages/DashboardLoginNavigate";
+// import LoginNavigate from "./Pages/LoginNavigate";
 
 function App() {
   // const [cart, setCart] = useState([]);
@@ -200,7 +200,7 @@ function App() {
           <Route path="/products" element={<ProductsQuery />} />
         </Routes> */}
 
-        {/* <RoutesProtectedNavbar />
+        <RoutesProtectedNavbar />
         <Routes>
           <Route path="/" element={<RoutesProtectedHome />} />
           <Route path="/products" element={<RoutesProtectedProducts />} />
@@ -212,14 +212,14 @@ function App() {
             <Route path="/settings" element={<RoutesProtectedSettings />} />
           </Route>
           <Route path="*" element={<RouterNotFound />} />
-        </Routes> */}
+        </Routes>
 
-        <NavbarLoginNavigate />
+        {/* <NavbarLoginNavigate />
         <Routes>
           <Route path="/" element={<HomeLoginNavigate />} />
           <Route path="/dashboard" element={<DashboardLoginNavigate />} />
           <Route path="/login" element={<LoginNavigate />} />
-        </Routes>
+        </Routes> */}
       </div>
     </>
   );
