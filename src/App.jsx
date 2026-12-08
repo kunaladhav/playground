@@ -62,7 +62,12 @@
 // import MemoCalculations from "./Pages/MemoCalculations";
 // import OptiProductDashboard from "./Pages/OptiProductDashboard";
 // import CartDashboard from "./Pages/CartDashboard";
-import { Route, Routes } from "react-router-dom";
+import {
+  createBrowserRouter,
+  createRoutesFromElements,
+  Route,
+  Routes,
+} from "react-router-dom";
 // import RouteHome from "./Pages/RouteHome";
 // import RouteProjects from "./Pages/RouteProjects";
 // import RouteAbout from "./Pages/RouteAbout";
@@ -78,102 +83,35 @@ import { Route, Routes } from "react-router-dom";
 // import ExplorerProducts from "./Pages/ExplorerProducts";
 // import ExplorerProductsDetails from "./Pages/ExplorerProductsDetails";
 // import ProductsQuery from "./Pages/ProductsQuery";
-import RoutesProtectedNavbar from "./components/RoutesProtectedNavbar";
-import RoutesProtectedHome from "./Pages/RoutesProtectedHome";
-import RoutesProtectedProducts from "./Pages/RoutesProtectedProducts";
-import RoutesProtectedLogin from "./Pages/RoutesProtectedLogin";
-import ProtectedRoute from "./components/ProtectedRoute";
-import RoutesProtectedDashboard from "./Pages/RoutesProtectedDashboard";
-import RoutesProtectedProfile from "./Pages/RoutesProtectedProfile";
-import RoutesProtectedSettings from "./Pages/RoutesProtectedSettings";
-import RouterNotFound from "./components/RouterNotFound";
+// import RoutesProtectedNavbar from "./components/RoutesProtectedNavbar";
+// import RoutesProtectedHome from "./Pages/RoutesProtectedHome";
+// import RoutesProtectedProducts from "./Pages/RoutesProtectedProducts";
+// import RoutesProtectedLogin from "./Pages/RoutesProtectedLogin";
+// import ProtectedRoute from "./components/ProtectedRoute";
+// import RoutesProtectedDashboard from "./Pages/RoutesProtectedDashboard";
+// import RoutesProtectedProfile from "./Pages/RoutesProtectedProfile";
+// import RoutesProtectedSettings from "./Pages/RoutesProtectedSettings";
+// import RouterNotFound from "./components/RouterNotFound";
 // import NavbarLoginNavigate from "./components/NavbarLoginNavigate";
 // import HomeLoginNavigate from "./Pages/HomeLoginNavigate";
 // import DashboardLoginNavigate from "./Pages/DashboardLoginNavigate";
 // import LoginNavigate from "./Pages/LoginNavigate";
+import HomeProductLoader from "./Pages/HomeProductLoader";
+import ProductPageProductLoader from "./Pages/ProductPageProductLoader";
+import { ProductLoader } from "./components/ProductLoader";
+import ProductDetailsLoader from "./components/ProductDetailsLoader";
 
-function App() {
-  // const [cart, setCart] = useState([]);
-
-  // const handleAddToCart = (productId) => {
-  //   if (cart.includes(productId)) {
-  //     return;
-  //   } else {
-  //     setCart([...cart, productId]);
-  //   }
-  // };
-
-  return (
+export const router = createBrowserRouter(
+  createRoutesFromElements(
     <>
-      <div>
-        {/* <Header cart={cart} />
-        <Products onAddToCart={handleAddToCart} cart={cart} /> */}
-        {/* <Notifications /> */}
-        {/* <SignupForm /> */}
-        {/* <TodoApp /> */}
-        {/* <Shop /> */}
-        {/* <SearchProduct /> */}
-        {/* <ProfileSetting /> */}
-        {/* <Debounce /> */}
-        {/* <Pagination /> */}
-        {/* <SortableProductList /> */}
-        {/* <ProductPage /> */}
-        {/* <RevisionShop /> */}
-        {/* <RevisionTodo /> */}
-        {/* <NotesApp /> */}
-        {/* <ShoppingCart /> */}
-        {/* <ExpenseTracker /> */}
-        {/* <JobApplication /> */}
-        {/* <UserDashboard /> */}
-        {/* <InventoryManager /> */}
-        {/* <ProductComparisonPage /> */}
-        {/*<ProductWishlistPage />*/}
-        {/* <ProductRatingPage /> */}
-        {/* <ShoppingCartCoupon /> */}
-        {/* <ShoppingCartShipping /> */}
-        {/* <LocalShop /> */}
-        {/* <RecentShop /> */}
-        {/* <DebounceProduct /> */}
-        {/* <ProductManagementDashboard /> */}
-        {/* <ShopCheckout /> */}
-        {/* <ShopStock /> */}
-        {/* <ShopVariants /> */}
-        {/*<LocalShop2 />*/}
-        {/* <UseEffectRun /> */}
-        {/* <TimerUse /> */}
-        {/* <KeydownPage /> */}
-        {/* <ResizePage /> */}
-        {/* <EffectRefPage /> */}
-        {/* <UseRefFocus /> */}
-        {/* <ClickOutside /> */}
-        {/* <ClickRefButton /> */}
-        {/* <TimerPage /> */}
-        {/* <InputRef /> */}
-        {/* <RefKeyboardShort /> */}
-        {/* <DebounceRevision /> */}
-        {/* <SettingsForm /> */}
-        {/* <UserManagement /> */}
-        {/* <SearchRace /> */}
-        {/* <UserDelete /> */}
-        {/* <UserPersistent /> */}
-        {/* <UseReducerShop /> */}
-        {/* <ShopApp /> */}
-        {/* <ThemePage /> */}
-        {/* <AuthApp /> */}
-        {/* <MemoApp /> */}
-        {/* <CallbackApp /> */}
-        {/* <MemoCalculations /> */}
-        {/* <OptiProductDashboard /> */}
-        {/* <CartDashboard /> */}
-
-        {/* <Routes>
+      {/* <Routes>
           <Route path="/" element={<RouteHome />} />
           <Route path="/projects" element={<RouteProjects />} />
           <Route path="/about" element={<RouteAbout />} />
           <Route path="/contacts" element={<RouteContact />} />
         </Routes> */}
 
-        {/* <DashboardNavbar />
+      {/* <DashboardNavbar />
         <Routes>
           <Route path="/dashboard" element={<RouteDashboard />} />
           <Route
@@ -191,16 +129,16 @@ function App() {
           </Route>
         </Routes> */}
 
-        {/* <Routes>
+      {/* <Routes>
           <Route path="/products" element={<ExplorerProducts />} />
           <Route path="/products/:id" element={<ExplorerProductsDetails />} />
         </Routes> */}
 
-        {/* <Routes>
+      {/* <Routes>
           <Route path="/products" element={<ProductsQuery />} />
         </Routes> */}
 
-        <RoutesProtectedNavbar />
+      {/* <RoutesProtectedNavbar />
         <Routes>
           <Route path="/" element={<RoutesProtectedHome />} />
           <Route path="/products" element={<RoutesProtectedProducts />} />
@@ -212,17 +150,108 @@ function App() {
             <Route path="/settings" element={<RoutesProtectedSettings />} />
           </Route>
           <Route path="*" element={<RouterNotFound />} />
-        </Routes>
+        </Routes> */}
 
-        {/* <NavbarLoginNavigate />
+      {/* <NavbarLoginNavigate />
         <Routes>
           <Route path="/" element={<HomeLoginNavigate />} />
           <Route path="/dashboard" element={<DashboardLoginNavigate />} />
           <Route path="/login" element={<LoginNavigate />} />
         </Routes> */}
-      </div>
-    </>
-  );
+
+      <Route path="/" element={<HomeProductLoader />} />
+      <Route
+        path="/products"
+        element={<ProductPageProductLoader />}
+        loader={ProductLoader}
+      />
+      <Route
+        path="/products/:id"
+        element={<ProductDetailsLoader />}
+        loader={ProductLoader}
+      />
+    </>,
+  ),
+);
+
+function App() {
+  // const [cart, setCart] = useState([]);
+
+  // const handleAddToCart = (productId) => {
+  //   if (cart.includes(productId)) {
+  //     return;
+  //   } else {
+  //     setCart([...cart, productId]);
+  //   }
+  // };
+
+  return null;
+
+  // return (
+  //   <>
+  //     <div>
+  //       {/* <Header cart={cart} />
+  //       <Products onAddToCart={handleAddToCart} cart={cart} /> */}
+  //       {/* <Notifications /> */}
+  //       {/* <SignupForm /> */}
+  //       {/* <TodoApp /> */}
+  //       {/* <Shop /> */}
+  //       {/* <SearchProduct /> */}
+  //       {/* <ProfileSetting /> */}
+  //       {/* <Debounce /> */}
+  //       {/* <Pagination /> */}
+  //       {/* <SortableProductList /> */}
+  //       {/* <ProductPage /> */}
+  //       {/* <RevisionShop /> */}
+  //       {/* <RevisionTodo /> */}
+  //       {/* <NotesApp /> */}
+  //       {/* <ShoppingCart /> */}
+  //       {/* <ExpenseTracker /> */}
+  //       {/* <JobApplication /> */}
+  //       {/* <UserDashboard /> */}
+  //       {/* <InventoryManager /> */}
+  //       {/* <ProductComparisonPage /> */}
+  //       {/*<ProductWishlistPage />*/}
+  //       {/* <ProductRatingPage /> */}
+  //       {/* <ShoppingCartCoupon /> */}
+  //       {/* <ShoppingCartShipping /> */}
+  //       {/* <LocalShop /> */}
+  //       {/* <RecentShop /> */}
+  //       {/* <DebounceProduct /> */}
+  //       {/* <ProductManagementDashboard /> */}
+  //       {/* <ShopCheckout /> */}
+  //       {/* <ShopStock /> */}
+  //       {/* <ShopVariants /> */}
+  //       {/*<LocalShop2 />*/}
+  //       {/* <UseEffectRun /> */}
+  //       {/* <TimerUse /> */}
+  //       {/* <KeydownPage /> */}
+  //       {/* <ResizePage /> */}
+  //       {/* <EffectRefPage /> */}
+  //       {/* <UseRefFocus /> */}
+  //       {/* <ClickOutside /> */}
+  //       {/* <ClickRefButton /> */}
+  //       {/* <TimerPage /> */}
+  //       {/* <InputRef /> */}
+  //       {/* <RefKeyboardShort /> */}
+  //       {/* <DebounceRevision /> */}
+  //       {/* <SettingsForm /> */}
+  //       {/* <UserManagement /> */}
+  //       {/* <SearchRace /> */}
+  //       {/* <UserDelete /> */}
+  //       {/* <UserPersistent /> */}
+  //       {/* <UseReducerShop /> */}
+  //       {/* <ShopApp /> */}
+  //       {/* <ThemePage /> */}
+  //       {/* <AuthApp /> */}
+  //       {/* <MemoApp /> */}
+  //       {/* <CallbackApp /> */}
+  //       {/* <MemoCalculations /> */}
+  //       {/* <OptiProductDashboard /> */}
+  //       {/* <CartDashboard /> */}
+  //     </div>
+  //   </>
+  // );
 }
 
 export default App;
