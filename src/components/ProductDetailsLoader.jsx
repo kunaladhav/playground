@@ -1,29 +1,19 @@
-import { useLoaderData, useParams } from "react-router-dom";
+// import { useParams } from "react-router-dom";
+import { products } from "./ProductsData";
 
-const ProductDetailsLoader = () => {
-  const productId = useParams();
-  const products = useLoaderData();
+const ProductDetailsLoader = ({ params }) => {
+  const displayProduct = products.find((item) => item.id === Number(params.id));
 
-  const displayProduct = products.filter(
-    (item) => item.id === Number(productId.id),
-  );
+  if (!displayProduct) {
+    throw new Response("Product Not Found", {
+      status: 404,
+      statusText: "Not Found",
+    });
+  }
 
-  return (
-    <div>
-      <div>
-        {displayProduct.map((item) => (
-          <div>
-            {item.name}
-            <br />
-            {item.price}
-            <br />
-            {item.category}
-            <br />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+  return displayProduct;
+
+  // return ("Failed to Load Data", { status: error });
 };
 
-export default ProductDetailsLoader;
+export { ProductDetailsLoader };

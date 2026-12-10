@@ -66,7 +66,6 @@ import {
   createBrowserRouter,
   createRoutesFromElements,
   Route,
-  Routes,
 } from "react-router-dom";
 // import RouteHome from "./Pages/RouteHome";
 // import RouteProjects from "./Pages/RouteProjects";
@@ -99,7 +98,9 @@ import {
 import HomeProductLoader from "./Pages/HomeProductLoader";
 import ProductPageProductLoader from "./Pages/ProductPageProductLoader";
 import { ProductLoader } from "./components/ProductLoader";
-import ProductDetailsLoader from "./components/ProductDetailsLoader";
+import { ProductDetailsLoader } from "./components/ProductDetailsLoader";
+import ProductDetailsPage from "./Pages/ProductDetailsPage";
+import ProductErrorElement from "./components/ProductErrorElement";
 
 export const router = createBrowserRouter(
   createRoutesFromElements(
@@ -167,8 +168,9 @@ export const router = createBrowserRouter(
       />
       <Route
         path="/products/:id"
-        element={<ProductDetailsLoader />}
-        loader={ProductLoader}
+        element={<ProductDetailsPage />}
+        loader={ProductDetailsLoader}
+        errorElement={<ProductErrorElement />}
       />
     </>,
   ),
